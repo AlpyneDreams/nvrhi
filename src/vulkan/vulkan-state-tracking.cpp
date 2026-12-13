@@ -127,7 +127,8 @@ namespace nvrhi::vulkan
         {
             for (const auto& vb : state.vertexBuffers)
             {
-                requireBufferState(vb.buffer, ResourceStates::VertexBuffer);
+                if ( vb.buffer )
+                    requireBufferState(vb.buffer, ResourceStates::VertexBuffer);
             }
         }
 

@@ -635,11 +635,12 @@ namespace nvrhi::vulkan
                 if (binding.slot >= c_MaxVertexAttributes)
                     continue;
 
-                vertexBuffers[binding.slot] = checked_cast<Buffer*>(binding.buffer)->buffer;
+                vertexBuffers[binding.slot] = binding.buffer ? checked_cast<Buffer*>(binding.buffer)->buffer : vk::Buffer();
                 vertexBufferOffsets[binding.slot] = vk::DeviceSize(binding.offset);
                 maxVbIndex = std::max(maxVbIndex, binding.slot);
 
-                m_CurrentCmdBuf->referencedResources.push_back(binding.buffer);
+                if (binding.buffer)
+                    m_CurrentCmdBuf->referencedResources.push_back(binding.buffer);
             }
 
             m_CurrentCmdBuf->cmdBuf.bindVertexBuffers(0, maxVbIndex + 1, vertexBuffers, vertexBufferOffsets);
