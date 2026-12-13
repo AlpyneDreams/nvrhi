@@ -233,6 +233,15 @@ namespace nvrhi
         BC7_UNORM,
         BC7_UNORM_SRGB,
 
+        R8_SSCALED,
+        RG8_SSCALED,
+        RGB8_SSCALED,
+        RGBA8_SSCALED,
+        R16_SSCALED,
+        RG16_SSCALED,
+        RGB16_SSCALED,
+        RGBA16_SSCALED,
+
         COUNT,
     };
     
@@ -241,7 +250,8 @@ namespace nvrhi
         Integer,
         Normalized,
         Float,
-        DepthStencil
+        DepthStencil,
+        Scaled
     };
 
     struct FormatInfo

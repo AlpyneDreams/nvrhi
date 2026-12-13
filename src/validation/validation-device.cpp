@@ -611,6 +611,18 @@ namespace nvrhi::validation
 
     InputLayoutHandle DeviceWrapper::createInputLayout(const VertexAttributeDesc* d, uint32_t attributeCount)
     {
+        for (uint32_t i = 0; i < attributeCount; i++)
+        {
+            const FormatInfo& formatInfo = getFormatInfo(d[i].format);
+            if (formatInfo.kind == FormatKind::Scaled && getGraphicsAPI() == GraphicsAPI::D3D12)
+            {
+                std::stringstream ss;
+                ss << "Scaled vertex attribute format " << formatInfo.name << " is unsupported on D3D12";
+                error(ss.str());
+                return nullptr;
+            }
+        }
+
         return m_Device->createInputLayout(d, attributeCount);
     }
 

@@ -107,7 +107,14 @@ namespace nvrhi::vulkan
         { Format::BC6H_SFLOAT,       VK_FORMAT_BC6H_SFLOAT_BLOCK        },
         { Format::BC7_UNORM,         VK_FORMAT_BC7_UNORM_BLOCK          },
         { Format::BC7_UNORM_SRGB,    VK_FORMAT_BC7_SRGB_BLOCK           },
-
+        { Format::R8_SSCALED,        VK_FORMAT_R8_SSCALED               },
+        { Format::RG8_SSCALED,       VK_FORMAT_R8G8_SSCALED             },
+        { Format::RGB8_SSCALED,      VK_FORMAT_R8G8B8_SSCALED           },
+        { Format::RGBA8_SSCALED,     VK_FORMAT_R8G8B8A8_SSCALED         },
+        { Format::R16_SSCALED,       VK_FORMAT_R16_SSCALED              },
+        { Format::RG16_SSCALED,      VK_FORMAT_R16G16_SSCALED           },
+        { Format::RGB16_SSCALED,     VK_FORMAT_R16G16B16_SSCALED        },
+        { Format::RGBA16_SSCALED,    VK_FORMAT_R16G16B16A16_SSCALED     },
     } };
 
     VkFormat convertFormat(nvrhi::Format format)
