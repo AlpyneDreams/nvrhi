@@ -105,6 +105,15 @@ namespace nvrhi
         { Format::RG16_SSCALED,      "RG16_SSCALED",      16,  1, FormatKind::Scaled,       true,  true,  false, false, false, false, true,  false },
         { Format::RGB16_SSCALED,     "RGB16_SSCALED",     16,  1, FormatKind::Scaled,       true,  true,  true,  false, false, false, true,  false },
         { Format::RGBA16_SSCALED,    "RGBA16_SSCALED",    16,  1, FormatKind::Scaled,       true,  true,  true,  true,  false, false, true,  false },
+		{ Format::R8_USCALED,        "R8_USCALED",         8,  1, FormatKind::Scaled,       true,  false, false, false, false, false, false, false },
+        { Format::RG8_USCALED,       "RG8_USCALED",        8,  1, FormatKind::Scaled,       true,  true,  false, false, false, false, false, false },
+        { Format::RGB8_USCALED,      "RGB8_USCALED",       8,  1, FormatKind::Scaled,       true,  true,  true,  false, false, false, false, false },
+        { Format::RGBA8_USCALED,     "RGBA8_USCALED",      8,  1, FormatKind::Scaled,       true,  true,  true,  true,  false, false, false, false },
+        { Format::R16_USCALED,       "R16_USCALED",       16,  1, FormatKind::Scaled,       true,  false, false, false, false, false, false, false },
+        { Format::RG16_USCALED,      "RG16_USCALED",      16,  1, FormatKind::Scaled,       true,  true,  false, false, false, false, false, false },
+        { Format::RGB16_USCALED,     "RGB16_USCALED",     16,  1, FormatKind::Scaled,       true,  true,  true,  false, false, false, false, false },
+        { Format::RGBA16_USCALED,    "RGBA16_USCALED",    16,  1, FormatKind::Scaled,       true,  true,  true,  true,  false, false, false, false },
+
     };
 
     const FormatInfo& getFormatInfo(Format format)

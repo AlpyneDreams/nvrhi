@@ -241,6 +241,14 @@ namespace nvrhi
         RG16_SSCALED,
         RGB16_SSCALED,
         RGBA16_SSCALED,
+        R8_USCALED,
+        RG8_USCALED,
+        RGB8_USCALED,
+        RGBA8_USCALED,
+        R16_USCALED,
+        RG16_USCALED,
+        RGB16_USCALED,
+        RGBA16_USCALED,
 
         COUNT,
     };

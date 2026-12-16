@@ -115,6 +115,14 @@ namespace nvrhi::vulkan
         { Format::RG16_SSCALED,      VK_FORMAT_R16G16_SSCALED           },
         { Format::RGB16_SSCALED,     VK_FORMAT_R16G16B16_SSCALED        },
         { Format::RGBA16_SSCALED,    VK_FORMAT_R16G16B16A16_SSCALED     },
+		{ Format::R8_USCALED,        VK_FORMAT_R8_USCALED               },
+        { Format::RG8_USCALED,       VK_FORMAT_R8G8_USCALED             },
+        { Format::RGB8_USCALED,      VK_FORMAT_R8G8B8_USCALED           },
+        { Format::RGBA8_USCALED,     VK_FORMAT_R8G8B8A8_USCALED         },
+        { Format::R16_USCALED,       VK_FORMAT_R16_USCALED              },
+        { Format::RG16_USCALED,      VK_FORMAT_R16G16_USCALED           },
+        { Format::RGB16_USCALED,     VK_FORMAT_R16G16B16_USCALED        },
+        { Format::RGBA16_USCALED,    VK_FORMAT_R16G16B16A16_USCALED     },
     } };
 
     VkFormat convertFormat(nvrhi::Format format)
