@@ -389,7 +389,9 @@ namespace nvrhi::vulkan
 
         static_vector<vk::DynamicState, 5> dynamicStates = {
             vk::DynamicState::eViewport,
-            vk::DynamicState::eScissor
+            vk::DynamicState::eScissor,
+            vk::DynamicState::eCullMode,
+            vk::DynamicState::ePrimitiveTopology,
         };
         if (pso->usesBlendConstants)
             dynamicStates.push_back(vk::DynamicState::eBlendConstants);
