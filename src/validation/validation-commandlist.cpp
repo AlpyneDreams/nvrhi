@@ -1007,12 +1007,12 @@ namespace nvrhi::validation
         m_CommandList->endTimerQuery(query);
     }
 
-    void CommandListWrapper::beginMarker(const char *name)
+    void CommandListWrapper::beginMarker(const char *name, uint32_t color)
     {
         if (!requireOpenState())
             return;
 
-        m_CommandList->beginMarker(name);
+        m_CommandList->beginMarker(name, color);
     }
 
     void CommandListWrapper::endMarker()

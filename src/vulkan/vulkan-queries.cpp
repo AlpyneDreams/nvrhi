@@ -210,7 +210,7 @@ namespace nvrhi::vulkan
     }
 
 
-    void CommandList::beginMarker(const char* name)
+    void CommandList::beginMarker(const char* name, uint32_t color)
     {
         if (m_Context.extensions.EXT_debug_utils)
         {
@@ -218,6 +218,13 @@ namespace nvrhi::vulkan
 
             auto label = vk::DebugUtilsLabelEXT()
                             .setPLabelName(name);
+            if (color != 0) {
+                float r = float((color >> 16) & 0xFFu) * (1.f / 255.f);
+                float g = float((color >> 8) & 0xFFu) * (1.f / 255.f);
+                float b = float(color & 0xFFu) * (1.f / 255.f);
+                label.setColor({ r, g, b, 1.0f });
+            }
+
             m_CurrentCmdBuf->cmdBuf.beginDebugUtilsLabelEXT(&label);
         }
         else if (m_Context.extensions.EXT_debug_marker)

@@ -183,9 +183,12 @@ namespace nvrhi::d3d12
         return usage;
     }
 
-    void CommandList::beginMarker(const char* name)
+    void CommandList::beginMarker(const char* name, uint32_t color)
     {
-        PIXBeginEvent(m_ActiveCommandList->commandList, 0, name);
+        uint8_t r = (uint8_t)((c >> 16) & 0xFFu);
+        uint8_t g = (uint8_t)((c >> 8) & 0xFFu);
+        uint8_t b = (uint8_t)(c & 0xFFu);
+        PIXBeginEvent(m_ActiveCommandList->commandList, PIX_COLOR(r, g, b), name);
 #if NVRHI_WITH_AFTERMATH
         if (m_Device->isAftermathEnabled())
         {

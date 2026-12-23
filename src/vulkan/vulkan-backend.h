@@ -1314,7 +1314,7 @@ namespace nvrhi::vulkan
         void beginTimerQuery(ITimerQuery* query) override;
         void endTimerQuery(ITimerQuery* query) override;
 
-        void beginMarker(const char* name) override;
+        void beginMarker(const char* name, uint32_t color) override;
         void endMarker() override;
 
         void setEnableAutomaticBarriers(bool enable) override;

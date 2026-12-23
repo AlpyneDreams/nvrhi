@@ -3694,7 +3694,7 @@ namespace nvrhi
         // - DX12: Maps to PIXBeginEvent.
         // - Vulkan: Maps to cmdBeginDebugUtilsLabelEXT or cmdDebugMarkerBeginEXT.
         // If NSight Aftermath integration is enabled, also calls GFSDK_Aftermath_SetEventMarker on DX12.
-        virtual void beginMarker(const char* name) = 0;
+        virtual void beginMarker(const char* name, uint32_t color = 0) = 0;
 
         // Places a debug marker denoting the end of a range of commands in the command list.
         // - DX12: Maps to PIXEndEvent.
