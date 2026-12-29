@@ -387,11 +387,16 @@ namespace nvrhi::vulkan
 
         pso->usesBlendConstants = blendState.usesConstantColor(uint32_t(fbinfo.colorFormats.size()));
 
-        static_vector<vk::DynamicState, 5> dynamicStates = {
+        static_vector<vk::DynamicState, 9> dynamicStates = {
             vk::DynamicState::eViewport,
             vk::DynamicState::eScissor,
             vk::DynamicState::eCullMode,
             vk::DynamicState::ePrimitiveTopology,
+            vk::DynamicState::eStencilTestEnable,
+            vk::DynamicState::eStencilCompareMask,
+            vk::DynamicState::eStencilWriteMask,
+            vk::DynamicState::eStencilReference,
+            vk::DynamicState::eStencilOp,
         };
         if (pso->usesBlendConstants)
             dynamicStates.push_back(vk::DynamicState::eBlendConstants);
